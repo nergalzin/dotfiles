@@ -111,7 +111,8 @@ dotfiles/
 │   ├── hyprland.lua            entry point of the Lua config
 │   └── custom/
 │       ├── general.lua         mouse and keyboard layout
-│       └── keybinds.lua        personal keybinds
+│       ├── keybinds.lua        personal keybinds
+│       └── rules.lua           layer rule: no blur on the search edge
 ├── matugen/
 │   ├── config.toml
 │   └── templates/              one folder per themed app
@@ -133,6 +134,7 @@ dotfiles/
 
 - `hyprland.lua` loads the shell modules first and `custom/` last, so your files win. It also binds `Super + I` to the shell settings and sets the layouts `us,br`.
 - `custom/general.lua`: mouse without acceleration (`flat` profile) and `Alt + Shift` to switch layout.
+- `custom/rules.lua`: raises `ignore_alpha` of the search/overview layer to `0.97`, so Hyprland blurs only opaque pixels and the antialiased edge of the rounded search bar stops showing bright dots on dark backgrounds.
 
 ### Keybinds
 
