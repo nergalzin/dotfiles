@@ -4,6 +4,10 @@ My Arch / CachyOS desktop setup. One wallpaper decides the colors of the whole s
 
 Maintained by [@nergalzin](https://github.com/nergalzin).
 
+<p align="center">
+  <img src="assets/desktop.webp" alt="Clean desktop: wallpaper and bar, no apps open" width="100%">
+</p>
+
 ## Quick start
 
 ```bash
@@ -107,10 +111,11 @@ Each app needs a one-time switch:
 
 ```
 dotfiles/
+├── assets/desktop.webp         README header image (clean desktop, no apps open)
 ├── hypr/
 │   ├── hyprland.lua            entry point of the Lua config
 │   └── custom/
-│       ├── general.lua         mouse and keyboard layout
+│       ├── general.lua         mouse input and window border size
 │       ├── keybinds.lua        personal keybinds
 │       └── rules.lua           layer rule: no blur on the search edge
 ├── matugen/
