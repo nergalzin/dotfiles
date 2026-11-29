@@ -152,6 +152,8 @@ dotfiles/
 
 `Super + Shift + D` and `Super + Shift + T` call features of the [Void](https://github.com/nergalzin/Void) shell. On another shell they do nothing.
 
+`Ctrl + Super + P` is unbound: it cycled panel families in end-4, but Void only has the `ii` family, so the default bind did nothing.
+
 Check that a key is free before binding it: `hyprctl binds | grep -B4 -A6 "key: H$"`.
 
 ### Spotify refresh

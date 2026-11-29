@@ -56,3 +56,6 @@ hl.bind(
     hl.dsp.global("quickshell:webappQuickToggle"),
     { description = "Apps: Duck.ai quick window" }
 )
+
+-- Panel family cycle: the Void shell has only the ii family, so this bind did nothing
+hl.unbind("CTRL + SUPER + P")
