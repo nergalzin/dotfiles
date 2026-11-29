@@ -6,3 +6,9 @@ hl.config({
         sensitivity = 0.0, -- Deixe em 0.0 para input puro (ajuste se precisar)
     }
 })
+
+hl.config({
+    general = {
+        border_size = 2,
+    }
+})
