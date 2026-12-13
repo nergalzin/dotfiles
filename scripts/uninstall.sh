@@ -5,7 +5,7 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
-APPS=(hypr fastfetch MangoHud matugen spicetify)
+APPS=(hypr fastfetch MangoHud matugen nvim spicetify)
 
 UNIT_DIR="$CONF/systemd/user"
 UNITS=(spicetify-matugen.path spicetify-matugen.service)

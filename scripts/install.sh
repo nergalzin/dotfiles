@@ -6,7 +6,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
-APPS=(hypr fastfetch MangoHud matugen spicetify)
+APPS=(hypr fastfetch MangoHud matugen nvim spicetify)
 
 for app in "${APPS[@]}"; do
   while IFS= read -r -d '' src; do

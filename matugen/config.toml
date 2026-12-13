@@ -64,3 +64,7 @@ output_path = '~/.config/vesktop/themes/matugen.theme.css'
 [templates.obsidian]
 input_path = '~/.config/matugen/templates/obsidian/matugen.css'
 output_path = '~/Documents/Obsidian/.obsidian/snippets/matugen.css'
+
+[templates.nvim]
+input_path = '~/.config/matugen/templates/nvim/colors.json'
+output_path = '~/.local/state/nvim/matugen-colors.json'
