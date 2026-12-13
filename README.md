@@ -1,6 +1,6 @@
 # dotfiles
 
-My Arch / CachyOS desktop setup. One wallpaper decides the colors of the whole system: Hyprland, Spotify, Discord, Feishin, Obsidian and Hermes all repaint when it changes.
+My Arch / CachyOS desktop setup. One wallpaper decides the colors of the whole system: Hyprland, Spotify, Discord, Feishin, Obsidian, Hermes and Neovim all repaint when it changes.
 
 Maintained by [@nergalzin](https://github.com/nergalzin).
 
@@ -38,13 +38,14 @@ Optional, install only what you use:
 | Game HUD | `mangohud` |
 | Music | `feishin`, `spotify-launcher` + `spicetify-cli` |
 | Login screen | `sddm` + [`sddm-theme-corners`](https://github.com/aczw/sddm-theme-corners), font Atkinson Hyperlegible |
+| Neovim | `neovim`, `tree-sitter-cli`, `git`, `base-devel`, `nodejs`, `npm`, `unzip`, `curl`, `ripgrep`, `fd`, `wl-clipboard`, a Nerd Font in the terminal |
 | Rebuilding the MangoHud font | `ttf-jetbrains-mono-nerd` |
 
 ---
 
 ## What the installer does
 
-`scripts/install.sh` walks through `hypr`, `fastfetch`, `MangoHud`, `matugen` and `spicetify` and, for every file inside:
+`scripts/install.sh` walks through `hypr`, `fastfetch`, `MangoHud`, `matugen`, `nvim` and `spicetify` and, for every file inside:
 
 1. Moves anything already at the destination to `<file>.bak-<date>`.
 2. Creates a **relative symlink** in `~/.config` that points back to this repo (no username is written into the link).
@@ -74,6 +75,7 @@ wallpaper changes
       ├─► matugen/templates/spicetify/        → Spotify color scheme ─► systemd path unit ─► spicetify refresh
       ├─► matugen/templates/vesktop/          → Discord (Vesktop) theme
       ├─► matugen/templates/obsidian/         → Obsidian CSS snippet
+      ├─► matugen/templates/nvim/             → Neovim palette (live reload)
       └─► matugen/templates/hermes/           → Hermes skin
 ```
 
@@ -86,6 +88,7 @@ wallpaper changes
 | `vesktop/matugen.theme.css` | `~/.config/vesktop/themes/matugen.theme.css` |
 | `obsidian/matugen.css` | `~/Documents/Obsidian/.obsidian/snippets/matugen.css` |
 | `hermes/matugen.yaml` | `~/.hermes/skins/matugen.yaml` |
+| `nvim/colors.json` | `~/.local/state/nvim/matugen-colors.json` |
 
 The generated files are **not** tracked in this repo; Matugen recreates them on every change. The same goes for the rest of each app's folder: `~/.config/feishin` holds server logins and `config-xpui.ini` holds machine paths, so only templates and theme files live here.
 
@@ -99,6 +102,7 @@ Each app needs a one-time switch:
 | Discord (Vesktop) | Settings → Themes → turn on **Matugen** |
 | Obsidian | Settings → Appearance → CSS snippets → turn on **matugen** (made for the [Primary](https://github.com/ceciliamay/primary) theme) |
 | Hermes | `hermes config set display.skin matugen` |
+| Neovim | Nothing: open `nvim` once (plugins install themselves). Open instances recolor live; manual: `:MatugenReload` |
 | Spotify | Close it and run `spicetify apply` once. After a Spotify update: `spicetify restore backup apply` |
 
 ---
@@ -118,6 +122,7 @@ dotfiles/
 │   ├── config.toml
 │   └── templates/              one folder per themed app
 ├── fastfetch/config.jsonc
+├── nvim/                       beginner-friendly Neovim (arrows, LSP, F1 cheatsheet); see nvim/README.md
 ├── MangoHud/                   HUD theme + brand-logo font (fonts/build_font.py rebuilds it)
 ├── spicetify/Themes/Matugen/   Spotify theme CSS
 ├── systemd/user/               spicetify-matugen.path / .service
@@ -156,6 +161,14 @@ dotfiles/
 `Ctrl + Super + P` is unbound: it cycled panel families in end-4, but Void only has the `ii` family, so the default bind did nothing.
 
 Check that a key is free before binding it: `hyprctl binds | grep -B4 -A6 "key: H$"`.
+
+### Neovim
+
+Beginner-friendly setup: arrow keys work everywhere, files open ready to type, Ctrl+S / Ctrl+Z / Ctrl+C / Ctrl+V behave like a normal editor, and **F1** shows every shortcut (in Portuguese). Plugins, language servers and syntax parsers install themselves on the first run (needs internet). Colors come from Matugen. Details, languages and options: [`nvim/README.md`](nvim/README.md).
+
+```bash
+sudo pacman -S neovim tree-sitter-cli
+```
 
 ### Spotify refresh
 
